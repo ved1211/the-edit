@@ -1,12 +1,14 @@
 # The Edit
 
-40 invented menswear styles hang on one thread. Which would you cut?
+40 invented menswear styles hang on one thread. Which 12 would you cut?
 
 An interactive work sample by Ved Gawade about shaping a menswear range. You keep or cut each style and see what happens to sales, margin and sales per style. Then you compare your range with mine.
 
-- **The better a style sells, the lower it pulls the thread.**
+- The better a style sells, the lower it pulls the thread.
 - When you cut a style, part of its customers switch to the closest one, if you kept it.
 - Some slow sellers hold outfits together. Cutting the 12 slowest styles loses about 455,000 euros more than my 12 cuts.
+
+VAT, discounts, returns and stock costs are left out, so real margins would be lower.
 
 All styles, prices and numbers are invented. All garments are drawn in code. This is an independent work sample. It is not made by, or connected to, HUGO BOSS.
 

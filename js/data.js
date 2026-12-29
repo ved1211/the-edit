@@ -11,7 +11,7 @@ export const STYLES = [
   { id:'J3', g:0, n:'Midnight single-breasted jacket', art:'blazer', c:'#181d2e', p:'twill', price:499, cost:141, made:2600, sold:[820,430,310], twin:'J1', sw:.70 },
   { id:'J4', g:0, n:'Grey pinstripe double-breasted jacket', art:'db', c:'#5c5e66', p:'pin', price:579, cost:172, made:1900, sold:[620,420,260] },
   { id:'J5', g:0, n:'Navy pinstripe jacket', art:'blazer', c:'#20283d', p:'pin', price:529, cost:156, made:2100, sold:[560,330,190], twin:'J1', sw:.55 },
-  { id:'J6', g:0, n:'Tan wool blazer', art:'blazer', c:'#b08a5e', p:'twill', price:549, cost:165, made:1500, sold:[420,380,240] },
+  { id:'J6', g:0, n:'Tan wool blazer', art:'blazer', c:'#a98c6a', p:'twill', price:549, cost:165, made:1500, sold:[420,380,240] },
   { id:'J7', g:0, n:'Grey check blazer', art:'blazer', c:'#7c7d82', p:'check', price:529, cost:163, made:1700, sold:[390,210,150], twin:'J2', sw:.45 },
   { id:'J8', g:0, n:'Soft jersey blazer in navy', art:'blazer', c:'#2f3d5c', p:'plain', price:399, cost:112, made:2800, sold:[1100,640,520] },
 
@@ -50,20 +50,20 @@ export const STYLES = [
   { id:'C4', g:5, n:'Dark navy slim coat', art:'coat', c:'#181f31', p:'twill', price:629, cost:200, made:1000, sold:[290,150,100], twin:'C1', sw:.65 },
   { id:'C5', g:5, n:'Black technical trench', art:'trench', c:'#26262b', p:'plain', price:449, cost:128, made:2100, sold:[780,460,390] },
   { id:'C6', g:5, n:'Navy quilted gilet', art:'gilet', c:'#2b3856', p:'plain', price:249, cost:70, made:2600, sold:[1080,620,300] },
-  { id:'C7', g:5, n:'Tan suede bomber', art:'bomber', c:'#a67a4d', p:'suede', price:899, cost:330, made:420, sold:[120,95,65] },
+  { id:'C7', g:5, n:'Tan suede bomber', art:'bomber', c:'#9d7750', p:'suede', price:899, cost:330, made:420, sold:[120,95,65] },
 ];
 
 // The author's own edit: 12 cuts, each with one reason.
 export const MY_CUTS = {
   J3:'Next to the navy jacket on a rail, almost nobody sees the difference.',
-  J5:'A third navy jacket. More than half of its customers take the plain one.',
+  J5:'One of three navy jackets. More than half of its customers take the plain one.',
   J7:'Fewer than half of the jackets made were sold, and it is weak in every region.',
   T3:'Without the midnight jacket it has no partner. Most customers take navy.',
   S4:'A white shirt next to two other white shirts. Eight in ten move to poplin.',
   S6:'Very close to the light blue poplin, at the same price.',
   K3:'Same yarn and almost the same blue as the crew neck.',
   K6:'The colour did not work: about a third of what was made got sold.',
-  P4:'The zip is the only difference to the navy polo, and it costs 30 euros more.',
+  P4:'A slightly darker navy polo with a zip. It costs 30 euros more.',
   P5:'Slow in all three regions, and nothing else in the range needs it.',
   C4:'A slimmer version of the navy coat. Better to add a slim fit to that one.',
   C7:'A beautiful piece, but it has the lowest margin and sells only 280 units.',

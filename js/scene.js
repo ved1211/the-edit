@@ -64,7 +64,7 @@ export async function createScene(canvas, styles, opt = {}) {
     x.font = font; if ('letterSpacing' in x) x.letterSpacing = '-20px'; x.fillStyle = '#fff'; x.textAlign = 'center'; lines.forEach((l, i) => x.fillText(l, c.width / 2 - 6, cap + 10 + lh * i));
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const h = w * c.height / c.width, g = new THREE.PlaneGeometry(w, h);
     const depth = phone() ? 5 : 9;
-    for (let i = depth; i >= 0; i--) { const m = new THREE.MeshBasicMaterial({ map: t, alphaTest: .5, color: i ? new THREE.Color('#b08d98').lerp(new THREE.Color('#6d2334'), i / depth) : new THREE.Color('#edebee'), fog: false, toneMapped: false }); m.alphaToCoverage = true; const p = new THREE.Mesh(g, m); p.position.z = -i * .017; word.add(p); }
+    for (let i = depth; i >= 0; i--) { const m = new THREE.MeshBasicMaterial({ map: t, alphaTest: .5, color: i ? new THREE.Color('#b9958f').lerp(new THREE.Color('#6d2334'), i / depth) : new THREE.Color('#f4f1ec'), fog: false, toneMapped: false }); m.alphaToCoverage = true; const p = new THREE.Mesh(g, m); p.position.z = -i * .017; word.add(p); }
     word.userData.h = h;
   }
 
@@ -148,10 +148,10 @@ export async function createScene(canvas, styles, opt = {}) {
     HERO.p.set(0, 0, d); HERO.l.set(0, 0, 0);
     if (tall) {
       const w = Math.min(W0 * .8, H0 * .315); makeWord(['THE', 'EDIT'], w); wordY = H0 * .5 - H0 * .088 - word.userData.h / 2;
-      Object.assign(PATH, { x0: .1, wave: 3.5, depth: 1.35, half: 3.3, y: .74, back: 2.4, lift: .99 }); EDIT.p.set(0, .1, d); EDIT.l.set(0, 0, 0); FOCUS.set(0, .46, -6.1);
+      Object.assign(PATH, { x0: .1, wave: 3.5, depth: 1.35, half: 3.3, y: .66, back: 2.4, lift: 1.07 }); EDIT.p.set(0, .1, d); EDIT.l.set(0, 0, 0); FOCUS.set(0, .46, -6.1);
     } else {
       const w = Math.min(W0 * .885, H0 * 1.62); makeWord(['THE EDIT'], w); wordY = H0 * .5 - H0 * .105 - word.userData.h / 2; const k = Math.max(.8, w / 6.4);
-      Object.assign(PATH, { x0: -.062 * w, wave: 4.5 * k, depth: 1.72, half: 4.35 * k, y: .86, back: 2.6, lift: .3 }); EDIT.p.set(0, .1, d); EDIT.l.set(0, 0, 0); FOCUS.set(-.27 * clamp(cam.aspect / 1.6, .72, 1.25), .1, -DEEP);
+      Object.assign(PATH, { x0: -.062 * w, wave: 4.5 * k, depth: 1.72, half: 4.35 * k, y: .72, back: 2.6, lift: .44 }); EDIT.p.set(0, .1, d); EDIT.l.set(0, 0, 0); FOCUS.set(-.27 * clamp(cam.aspect / 1.6, .72, 1.25), .1, -DEEP);
     }
     measure(); cam.updateProjectionMatrix(); wake();
   }

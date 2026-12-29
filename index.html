@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Edit</title>
 <meta name="claude:search" content="An interactive work sample about shaping a menswear range. Forty invented styles hang on one blue thread sewn through 3D letters; the visitor keeps or cuts each one and watches sales, margin and sales per style change, then compares the result with the author's own edit. Deep red stage, chalk type, 3D garments. Also: range review, assortment planning demo, collection edit game.">
-<meta name="description" content="40 menswear styles on one thread. Cut the ones that don't earn their place. A work sample by Ved Gawade.">
-<meta property="og:title" content="The Edit: 40 styles, one thread. Which would you cut?">
+<meta name="description" content="40 menswear styles. Which 12 would you cut? Keep or cut each piece and watch what happens to sales. A work sample by Ved Gawade.">
+<meta property="og:title" content="The Edit: 40 styles. Which 12 would you cut?">
 <meta property="og:description" content="An interactive work sample by Ved Gawade. All styles and numbers are invented.">
 <meta property="og:image" content="https://ved1211.github.io/the-edit/assets/og.jpg">
 <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#2a060e">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/antonio.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <div class="wall" aria-hidden="true"></div>
@@ -28,10 +28,10 @@
 </header>
 
 <main>
-<section class="hero" id="hero">
+<section class="hero" id="hero" data-tone="clear">
   <div class="intro">
-    <h1><span class="sr">The Edit. </span>40 styles on one thread. Which would you cut?</h1>
-    <p>The better it sells, the lower it pulls the thread.</p>
+    <h1><span class="sr">The Edit. </span>40 styles.<br>Which 12 would you cut?</h1>
+    <p>Keep or cut each piece and watch what happens to sales. Then compare your range with mine.</p>
   </div>
   <div class="start">
     <div class="go"><a class="btn" href="#cut">Start cutting</a><a class="btn ghost" href="#result">See my edit</a></div>
@@ -39,23 +39,23 @@
   </div>
 </section>
 
-<section class="cut" id="cut" aria-label="Cut the range">
+<section class="cut" id="cut" data-tone="clear" aria-label="Cut the range">
   <dl class="meters" id="meters" aria-live="off">
-    <div><dt>Styles</dt><dd id="mN">40</dd></div>
+    <div><dt>Styles <i>goal: 28</i></dt><dd id="mN">40</dd></div>
     <div><dt>Sales kept</dt><dd id="mS">100%</dd></div>
     <div><dt>Margin</dt><dd id="mM">72.6%</dd></div>
     <div><dt>Sales per style</dt><dd id="mP">€574k</dd></div>
   </dl>
-  <div class="strip" id="strip" role="group" aria-label="All 40 styles"></div>
+  <div class="rack"><div class="strip" id="strip" role="group" aria-label="All 40 styles"></div><p>All 40 styles. Click one to jump to it.</p></div>
   <div class="side">
     <p class="say" id="say" role="status" aria-live="polite"></p>
     <article class="tag" id="tag">
       <svg class="thread" viewBox="0 0 120 90" aria-hidden="true"><path d="M60 88 C52 58 86 44 70 6"/></svg>
-      <p class="grp" id="tGrp">Jackets</p>
+      <div class="cap1"><p class="grp" id="tGrp">Jackets</p><p class="price" id="tPrice">€499</p></div>
       <h2 id="tName">Navy single-breasted jacket</h2>
-      <p class="price" id="tPrice">€499</p>
       <div class="row"><span>Margin</span><b id="tMar"></b><i><u id="tMarB"></u></i></div>
-      <div class="row"><span>Sold of what was made</span><b id="tSold"></b><i><u id="tSoldB"></u></i></div>
+      <div class="row"><span>Sell-through <small>sold of what was made</small></span><b id="tSold"></b><i><u id="tSoldB"></u></i></div>
+      <p class="units" id="tUnits"></p>
       <div class="reg" id="tReg"></div>
       <p class="note" id="tNote"></p>
     </article>
@@ -67,34 +67,35 @@
   </div>
 </section>
 
-<section class="result" id="result">
+<section class="result" id="result" data-tone="light">
   <div class="wrap">
     <div class="lead">
       <h2 id="rTitle" class="up">The 12 slowest styles are not the right 12 to cut.</h2>
       <p id="rText">Both edits below take 12 styles out. Cutting by sales rank alone loses more, because some slow pieces hold the others together.</p>
     </div>
+    <p class="key">Sales lost. The shorter the bar, the better.</p>
     <div class="bars" id="bars" role="table" aria-label="Sales lost by each edit"></div>
     <div class="figs" id="figs"></div>
   </div>
 </section>
 
-<section class="cuts" id="mycuts">
+<section class="cuts" id="mycuts" data-tone="solid">
   <div class="pin">
     <div class="wrap headrow"><h2 class="up">My 12 cuts, with one reason each</h2><div class="arrows"><button type="button" id="prev" aria-label="Previous">←</button><button type="button" id="next" aria-label="Next">→</button></div></div>
     <div class="cards" id="cards" tabindex="0" aria-label="The 12 styles I cut"></div>
   </div>
 </section>
 
-<section class="saves" id="saves">
+<section class="saves" id="saves" data-tone="light">
   <div class="wrap">
     <h2 class="up">Three slow sellers I kept</h2>
     <div class="trio" id="trio"></div>
   </div>
 </section>
 
-<section class="calc">
+<section class="calc" data-tone="solid">
   <div class="wrap">
-    <h2 class="up big">The computer found a better answer. I still kept mine.</h2>
+    <h2 class="up">The computer found a better answer. <br>I still kept mine.</h2>
     <div class="two">
       <div class="swap" id="swap"></div>
       <div class="why">
@@ -105,7 +106,7 @@
   </div>
 </section>
 
-<section class="real">
+<section class="real" data-tone="light">
   <div class="wrap">
     <h2 class="up">What I would check with real numbers</h2>
     <ul>
@@ -117,23 +118,50 @@
   </div>
 </section>
 
-<section class="about" id="about">
+<section class="roots" id="roots" data-tone="solid">
+  <div class="wrap">
+    <h2 class="up">What stays, and what goes? <br>I have asked this before.</h2>
+    <div class="places" id="places">
+      <svg class="stitch" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 34C60 8 110 8 170 30S290 56 370 32S520 6 610 30S760 58 850 32S1010 8 1090 28S1170 40 1200 32"/></svg>
+      <article>
+        <p class="where">Decathlon, Munich</p><h3>On the shop floor</h3>
+        <p>I worked as a sales assistant. In the shop, a range stops being a list. A customer stands in front of it and has to choose.</p>
+        <p class="here"><b>In this edit</b>I judge each piece next to its closest neighbour.</p>
+      </article>
+      <article>
+        <p class="where">SuperAGI, remote</p><h3>In a product backlog</h3>
+        <p>As a Technical Program Manager I ran customer demos and wrote requirements. Then I ranked what to build first with MoSCoW and RICE.</p>
+        <p class="here"><b>In this edit</b>Every cut gets one clear reason.</p>
+      </article>
+      <article>
+        <p class="where">Maestro Music Institute, Mumbai</p><h3>At the piano</h3>
+        <p>I helped start a music school and taught more than 400 students. A good piece needs repetition, but it also needs contrast.</p>
+        <p class="here"><b>In this edit</b>Two white shirts stay. The third one goes.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about" data-tone="solid">
   <div class="wrap two">
     <div>
       <h2 class="up">Hi, I'm Ved.</h2>
-      <p>I study Digital Innovation Management at Hochschule Neu-Ulm. I have worked on the shop floor at Decathlon in Munich, and I built a sales dashboard for a clothing shop in Mumbai.</p>
-      <p>I'm new to fashion, so I built this to practise the question I find most interesting: what stays, and what goes? If you see it differently, I would love to hear why.</p>
       <div class="go"><a class="btn" href="https://www.linkedin.com/in/ved-gawade/">LinkedIn</a><a class="btn ghost" href="https://ved1211.github.io/portfolio/">Portfolio</a><a class="btn ghost" href="assets/The_Edit_Ved_Gawade.xlsx" download>The numbers in Excel</a></div>
     </div>
-    <details open>
+    <div>
+      <p>I study Digital Innovation Management at Hochschule Neu-Ulm. I also built a sales dashboard for a clothing shop in Mumbai.</p>
+      <p>I'm new to fashion, so I built this to practise. If you would cut something else, I would love to hear why.</p>
+    <details>
       <summary>How the numbers work</summary>
       <p>Each style has a price, a cost, the units made and the units sold in three regions. When you cut a style, part of its customers buy the closest style instead, if you kept that one. Their share is shown on the tag.</p>
-      <p>Two pairs of trousers complete outfits with jackets. If you cut them, those jackets lose part of their sales. Discounts, returns and stock costs are left out to keep it simple.</p>
+      <p>Two pairs of trousers complete outfits with jackets. If you cut them, those jackets lose part of their sales. VAT, discounts, returns and stock costs are left out to keep it simple, so real margins would be lower.</p>
+      <p>On the opening screen, the better a piece sells, the lower it pulls the thread.</p>
     </details>
+    </div>
   </div>
   <footer class="wrap">Independent work sample by Ved Gawade for the Global Product Management internship, BOSS Menswear Black. Not made by, or connected to, HUGO BOSS. All garments are drawn in code. All data is invented.</footer>
 </section>
 </main>
-<script src="js/site.js"></script>
+<script src="js/site.js?v=3"></script>
 </body>
 </html>
