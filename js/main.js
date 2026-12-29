@@ -22,7 +22,7 @@ function meters(hit) {
   if (hit) for (const id of ['mN', 'mS', 'mP']) { $(id).classList.add('hit'); setTimeout(() => $(id).classList.remove('hit'), 260); }
   cancelAnimationFrame(anim);
   if (calm || !hit) { Object.assign(shown, to); paint(); return r; }
-  const step = t => { const k = Math.min(1, (t - t0) / 600), e = 1 - (1 - k) ** 3; for (const a in to) shown[a] = from[a] + (to[a] - from[a]) * e; paint(); if (k < 1) anim = requestAnimationFrame(step); };
+  const step = t => { const k = Math.min(1, Math.max(0, (t - t0) / 600)), e = 1 - (1 - k) ** 3; for (const a in to) shown[a] = from[a] + (to[a] - from[a]) * e; paint(); if (k < 1) anim = requestAnimationFrame(step); };
   anim = requestAnimationFrame(step); return r;
 }
 
